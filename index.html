@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%2300695d%22%2F%3E%3Cpath%20d%3D%22M3%2022h5V9h9v13h6V13h6%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%223%22%2F%3E%3C%2Fsvg%3E">
 <title>When Verification Fails · 下一次实验做什么？</title>
 <style>
 :root{--ink:#142f36;--soft:#4c666a;--line:#d4e0dc;--paper:#f5f7f3;--teal:#00695d;--mint:#ddf3e9;--rust:#a43923;--rose:#ffebe4;--mono:ui-monospace,Consolas,"Liberation Mono",monospace}
@@ -251,7 +252,7 @@ h1{font-size:clamp(21px,6.5vw,25px)}
 </article>
 <p class="small">网页重算的是缓冲占用与握手，不模拟载荷。原始六拍和双树十拍均可用仓库的 CSV 核对。改变输入得到的是模型预测，有限轨迹不能证明任意输入下的上界。</p>
 </section>
-<footer><span>研究展示　·　可离线使用　·　暂未授予开源许可</span><a href="https://github.com/yyyyukari/when-verification-fails/issues">提出一个可以检验的质疑 ↗</a></footer>
+<footer><span>研究展示　·　可离线使用　·　暂未授予开源许可</span><a id="save" href="index.html" download="when-verification-fails.html">保存离线网页 ↓</a><a href="https://github.com/yyyyukari/when-verification-fails/issues">提出一个可以检验的质疑 ↗</a></footer>
 </main>
 <script id="samples" type="application/json">[{"d": "0.43", "name": "A1", "place": [23.87635, 8.41657], "global": [13.26017, 6.4857], "final": [32.45487, 7.96101]},
 {"d": "0.43", "name": "A2", "place": [24.83641, 5.49548], "global": [12.02605, 3.93853], "final": [24.31749, 4.99213]},
@@ -268,6 +269,7 @@ h1{font-size:clamp(21px,6.5vw,25px)}
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
+$('save').hidden = location.protocol === 'file:';
 const uart = JSON.parse($('samples').textContent);
 function page() {
   const showJoin = location.hash === '#join';

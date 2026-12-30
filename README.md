@@ -4,7 +4,7 @@
 
 *What should an engineering agent investigate next? Two interactive chip design cases. Pick a goal, spend or save your last test, then challenge the result.*
 
-[**01　试一次时序决策 →**](https://yyyyukari.github.io/when-verification-fails/)　·　[**02　动手改握手激励 →**](https://yyyyukari.github.io/when-verification-fails/#join)　·　[下载单文件离线版](https://github.com/yyyyukari/when-verification-fails/raw/refs/heads/main/index.html)
+[**01　试一次时序决策 →**](https://yyyyukari.github.io/when-verification-fails/)　·　[**02　动手改握手激励 →**](https://yyyyukari.github.io/when-verification-fails/#join)　·　[下载离线包](https://github.com/yyyyukari/when-verification-fails/archive/refs/heads/main.zip)
 
 一次检查通过，哪些结论可以带到下一步？用五分钟做一回接手项目的工程师。先根据现有证据做决定，再改一个条件，看原来的判断是否还成立。两个实验都能在本地浏览器运行，无需账号、模型或芯片工具。
 
@@ -93,7 +93,7 @@
 
 ## 在自己的电脑上核对
 
-下载 [仓库压缩包](https://github.com/yyyyukari/when-verification-fails/archive/refs/heads/main.zip) 并解压。双击 `index.html` 可以离线使用。也可以在解压目录中用 Python 3.9+ 运行，脚本只依赖标准库。Windows 可把 `python3` 换成 `py`。
+下载 [仓库压缩包](https://github.com/yyyyukari/when-verification-fails/archive/refs/heads/main.zip) 并解压。双击 `index.html` 即可离线使用。只想带走网页的话，也可在在线实验页底部选择「保存离线网页」。也可以在解压目录中用 Python 3.9+ 运行，脚本只依赖标准库。Windows 可把 `python3` 换成 `py`。
 
 ```sh
 python3 replay.py

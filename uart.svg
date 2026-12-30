@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 289" width="880" height="289" role="img" aria-labelledby="t">
+<title id="t">UART at 0.51 density. A1 crosses the hold limit and A3 overtakes X2 for setup slack after parasitic extraction.</title>
+<rect width="880" height="289" rx="13" fill="#f2f6f5"/>
+<path d="M440 18V270" stroke="#c7d8d5"/>
+<text x="22" y="32" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="20" fill="#17333a" text-anchor="start">Hold slack  /  ps</text>
+<text x="22" y="59" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="15" fill="#4c666e" text-anchor="start">Global route</text>
+<text x="418" y="59" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="15" fill="#4c666e" text-anchor="end">Extracted</text>
+<line x1="22" y1="206.00" x2="418" y2="206.00" stroke="#8fa8a8" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="138" y1="100.60" x2="302" y2="226.59" stroke="#af391f" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="138" cy="100.60" r="5" fill="#af391f"/>
+<text x="126" y="106" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#af391f" text-anchor="end">A1  +3.904</text>
+<circle cx="302" cy="226.59" r="5" fill="#af391f"/>
+<text x="314" y="232" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#af391f" text-anchor="start">A1  -0.762</text>
+<text x="22" y="267" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" fill="#af391f" text-anchor="start">A1 falls below zero</text>
+<text x="462" y="32" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="20" fill="#17333a" text-anchor="start">Setup slack  /  ps</text>
+<text x="462" y="59" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="15" fill="#4c666e" text-anchor="start">Global route</text>
+<text x="858" y="59" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="15" fill="#4c666e" text-anchor="end">Extracted</text>
+<line x1="462" y1="226.00" x2="858" y2="226.00" stroke="#8fa8a8" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="578" y1="177.70" x2="742" y2="183.29" stroke="#4c666e" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="578" cy="177.70" r="5" fill="#4c666e"/>
+<text x="566" y="173" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#4c666e" text-anchor="end">X2  +10.276</text>
+<circle cx="742" cy="183.29" r="5" fill="#4c666e"/>
+<text x="754" y="188" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#4c666e" text-anchor="start">X2  +9.088</text>
+<line x1="578" y1="189.73" x2="742" y2="88.57" stroke="#026959" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="578" cy="189.73" r="5" fill="#026959"/>
+<text x="566" y="205" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#026959" text-anchor="end">A3  +7.717</text>
+<circle cx="742" cy="88.57" r="5" fill="#026959"/>
+<text x="754" y="94" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="16" fill="#026959" text-anchor="start">A3  +29.239</text>
+<text x="462" y="267" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" fill="#026959" text-anchor="start">A3 overtakes X2</text>
+</svg>

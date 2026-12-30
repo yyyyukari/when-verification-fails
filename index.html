@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>When Verification Fails · 两个芯片设计实验</title>
+<style>
+:root{--ink:#142d32;--teal:#006d61;--mild:#e0f3ed;--soft:#566b6f;--rule:#cfdbd8;--red:#ac3e29;--num:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:var(--ink);font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}main{margin:auto;width:min(880px,92%);padding:26px 0}header,nav,.line,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px}header{border-bottom:1px solid var(--rule);padding-bottom:18px}header strong{font-size:17px;letter-spacing:-.3px}header svg{vertical-align:middle;margin-right:7px}small,footer,.note{font-size:13px;color:var(--soft)}nav{justify-content:flex-start;gap:20px;margin:11px 0 28px}button,select{cursor:pointer;font:inherit;color:inherit;background:white;border:1px solid #aebfbc;border-radius:8px;padding:8px 14px}button:hover,select:hover{border-color:var(--teal);background:var(--mild)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d69025;outline-offset:3px}nav button{font-size:14px;border:0;border-bottom:3px solid transparent;border-radius:0;padding:8px 1px;background:none}nav button[aria-pressed=true]{border-color:var(--teal);font-weight:bold;color:var(--teal)}
+h1{font-size:clamp(25px,4vw,38px);letter-spacing:-.035em;line-height:1.3;margin:7px 0 10px}h2{font-size:18px;margin:0}p{margin:6px 0 16px}section>p{color:var(--soft);max-width:49em}.tag{font:700 12px var(--num);color:var(--teal);letter-spacing:.1em}article{background:white;border:1px solid var(--rule);border-radius:14px;padding:20px 24px;margin:18px 0}.actions{justify-content:flex-start;flex-wrap:wrap;margin:14px 0 4px}.actions button{font-weight:600;font-size:15px}.actions .cta{background:var(--teal);color:white;border-color:var(--teal)}.actions .cta:hover{background:#00574e}.actions .plain{background:none;border:none;color:var(--soft);font-size:13px;text-decoration:underline}
+table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;margin:14px 0 12px}th,td{padding:10px 7px;border-bottom:1px solid #e0e7e5;white-space:nowrap}th{font-weight:500;font-size:13px;color:var(--soft)}td{font:15px var(--num)}td:first-child,th:first-child{text-align:left}td:first-child{font-weight:700}td:last-child{font:14px system-ui,sans-serif}.pass{color:var(--teal)}.fail{color:var(--red);font-weight:700}.active{background:var(--mild)}.result{border-left:3px solid var(--teal);padding:10px 16px;background:#f0f8f5;margin:16px 0 5px}.result p{margin:4px 0}.muted{color:#697d7d}.line select{font-size:14px;padding:5px 7px}details{border-block:1px solid var(--rule);padding:14px 0}summary{cursor:pointer;color:var(--teal);font-weight:600}details p{font-size:14px;margin:10px 0}.record{overflow:auto}.record th,.record td{font-size:13px}.record td:last-child{font:13px var(--num)}.tracks{display:grid;gap:18px;margin:24px 0}.track{display:grid;grid-template-columns:68px 1fr 50px;align-items:center;gap:13px}.track b{font-size:14px}.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.slots i{display:block;border-radius:5px;height:34px;background:#e8edec}.slots .on{background:var(--teal)}.slots .excess{background:repeating-linear-gradient(120deg,#b14c33 0,#b14c33 7px,#c45b42 7px,#c45b42 10px)}.slider{display:flex;gap:14px;align-items:center;font-size:14px}.slider input{min-width:0;flex:1;accent-color:var(--teal)}.slider button{font-size:14px;padding:6px 10px}button:disabled{opacity:.35;cursor:default}footer{padding:24px 0} [hidden]{display:none!important}
+@media(max-width:620px){main{padding-top:15px}header small{display:none}article{padding:14px 11px}th,td{padding:10px 3px;font-size:12px}td:last-child{font-size:12px}h2{font-size:16px}body{font-size:15px}.actions{gap:8px}.actions button{font-size:14px;padding:8px 10px}nav{margin-bottom:21px}.track{gap:8px;grid-template-columns:62px 1fr 44px}.slider{gap:7px}.line{flex-wrap:wrap}.result{padding:9px 11px}}
+@media(max-width:385px){#uart article :is(td,th){font-size:11px;padding-inline:2px}.actions{gap:4px}.actions button{padding-inline:7px}}
+</style>
+<main>
+<header><strong><svg width="31" height="24" viewBox="0 0 31 24" aria-hidden="true"><path d="M1 18h7V5h9v13h6V9h7" fill="none" stroke="#006d61" stroke-width="3"/></svg>When Verification Fails</strong><small>IC DESIGN　/　OFFLINE REPLAY</small></header>
+<nav aria-label="实验"><button id="tab1" aria-pressed="true">01　UART 时序筛选</button><button id="tab2" aria-pressed="false">02　四路握手</button></nav>
+<noscript>请启用 JavaScript，或在 README 中查看原始对照。</noscript>
+<section id="uart">
+<div class="tag">UART　/　ASAP7　/　0.8 ns</div>
+<h1>只剩一个复测名额，你会选谁？</h1>
+<p>4 种设计、3 档布局密度。根据全局布线的时序估算，我们在每个密度下保留建立和保持裕量未被其他方案同时超越的设计。入选的 6 个工况，提取寄生后全部达标。</p>
+<article>
+<div class="line"><h2>密度 0.51 的四份设计</h2><small>建立 / 保持裕量，单位 ps</small></div>
+<div style="overflow:auto"><table aria-label="密度 0.51 的时序对照"><thead><tr><th>设计</th><th>全局布线</th><th>提取后</th><th>结果</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="note">两项均不小于 0 才达标。X2 的两项估算都高于 A1 和 A3，这两份因此落选。</div>
+<div class="actions"><button class="cta" id="a1">复测 A1</button><button class="cta" id="a3">复测 A3</button><button class="plain" id="reset">重新选择</button></div>
+<div aria-live="polite" class="result" id="judgment"></div>
+</article>
+<details id="full"><summary>展开 12 个工况，核对其余结果</summary>
+<p>每个密度内，若另一方案两项都不低且至少一项更高，就淘汰当前方案。切换估算阶段，看看入选名单与提取后的结果如何变化。</p>
+<div class="line"><select id="stage" aria-label="筛选阶段"><option value="global">全局布线估算</option><option value="place">放置估算</option></select><b id="score"></b></div>
+<div class="record"><table><thead><tr><th>密度 / 稿</th><th>估算 (ps)</th><th>提取 (ps)</th><th>入选</th></tr></thead><tbody id="grid"></tbody></table></div>
+<p>12 个工况来自同一个 UART。原流程 0/12 达标，补做建立与保持修复后 11/12 达标。表中只比较追加修复后的各阶段。此为归档数据回放，未重跑物理流程。</p>
+</details></section>
+<section id="join" hidden>
+<div class="tag">READY / VALID　·　4 LANES</div>
+<h1>每一层都遵守规则，整体呢？</h1>
+<p>四路输入按序合并。复位后 A 和 B 持续给数，C 和 D 静默，下游始终就绪。要求任意两路累计接收数最多相差一笔。拖动滑块，逐拍检查这个约定。</p>
+<article>
+<div class="line"><h2 id="tick"></h2><small>每格为一笔，斜线表示超出上限</small></div>
+<div id="tracks" class="tracks"></div>
+<div class="slider"><button id="prev">上一拍</button><input type="range" min="1" max="6" value="1" aria-label="非复位拍" id="cycle"><button id="next">下一拍</button></div>
+<div class="result" id="reason" aria-live="polite"></div></article>
+<p>树形用两个双路模块先配对，再汇入根节点。平铺版等四路齐备才一起消费。这里只回放一段六拍轨迹，不能据此推出所有激励下的上界。</p>
+</section>
+<footer>研究展示　·　可离线阅读，暂未授予开源许可　·　数字四舍五入显示，筛选按原始精度计算</footer>
+</main>
+<script>
+'use strict';
+const uart=[{"d": "0.43", "name": "A1", "place": [23.87635, 8.41657], "global": [13.26017, 6.4857], "final": [32.45487, 7.96101]}, {"d": "0.43", "name": "A2", "place": [24.83641, 5.49548], "global": [12.02605, 3.93853], "final": [24.31749, 4.99213]}, {"d": "0.43", "name": "X2", "place": [24.81076, 5.79274], "global": [14.39349, 3.38966], "final": [32.73237, 3.6529]}, {"d": "0.43", "name": "A3", "place": [23.37647, 5.59421], "global": [14.39021, 3.55422], "final": [31.79929, 5.48813]}, {"d": "0.47", "name": "A1", "place": [20.4971, 7.43355], "global": [8.15864, 6.64186], "final": [26.12804, 4.01376]}, {"d": "0.47", "name": "A2", "place": [20.00694, 7.51097], "global": [3.59979, 6.46743], "final": [24.60582, 7.44619]}, {"d": "0.47", "name": "X2", "place": [21.13709, 5.05714], "global": [4.47187, 3.38653], "final": [23.11773, 4.91718]}, {"d": "0.47", "name": "A3", "place": [20.352, 5.36991], "global": [7.75202, 2.69449], "final": [25.96495, 4.07903]}, {"d": "0.51", "name": "A1", "place": [19.67182, 6.00341], "global": [9.95426, 3.90388], "final": [19.48253, -0.76247]}, {"d": "0.51", "name": "A2", "place": [21.08636, 7.82056], "global": [4.74754, 6.83054], "final": [13.59141, 8.13169]}, {"d": "0.51", "name": "X2", "place": [19.73782, 7.97361], "global": [10.27561, 5.11154], "final": [9.08779, 8.09192]}, {"d": "0.51", "name": "A3", "place": [22.79688, 5.8533], "global": [7.71655, 2.59636], "final": [29.23945, 0.54588]}], join=[[1, 1], [2, 1], [3, 1], [3, 1], [3, 1], [3, 1]];
+const $=x=>document.getElementById(x);
+function page(i){$('uart').hidden=i!==1;$('join').hidden=i!==2;[1,2].forEach(n=>$('tab'+n).setAttribute('aria-pressed',String(n===i)))}
+$('tab1').onclick=()=>page(1);$('tab2').onclick=()=>page(2);
+const show=n=>(n>=0?'+':'−')+Math.abs(n).toFixed(3), pair=(r,k)=>r[k].map(show).join(' / ');
+function kept(r,k){return !uart.some(s=>r.d===s.d && s[k].every((v,i)=>v>=r[k][i]) && s[k].some((v,i)=>v>r[k][i]))}
+const pass=r=>Math.min(...r.final)>=0;
+function row(r,visible,selected){
+ return '<tr class="'+(selected?'active':'')+'"><td>'+r.name+'</td><td>'+pair(r,'global')+'</td><td class="'+(visible&&!pass(r)?'fail':'')+'">'+(visible?pair(r,'final'):'待复测')+'</td><td class="'+(!visible?'muted':pass(r)?'pass':'fail')+'">'+(!visible?'落选':pass(r)?'通过':'失败')+'</td></tr>'
+}
+function choose(c){
+ $('rows').innerHTML=['X2','A2','A1','A3'].map(n=>{const r=uart.find(x=>x.d==='0.51'&&x.name===n);return row(r,kept(r,'global')||n===c,n===c)}).join('');
+ $('judgment').innerHTML=c==='A1'?'<b>找到了唯一一次通过判定翻转。</b><p>A1 保持裕量从 +3.904 ps 变成 −0.762 ps。若想检查估算漏掉的风险，这次复测很有用。</p>':c==='A3'?'<b>找到了密度 0.51 下建立裕量最高的合格稿。</b><p>A3 的建立裕量为 +29.239 ps，保持仅余 +0.546 ps。追求建立裕量和追查误判，会让你看重不同的候选。</p>':'你的目标是发现一次误判，还是找到建立裕量更高的合格设计？可以切换两个选择比较。';
+ for(const n of ['A1','A3']){$(n.toLowerCase()).setAttribute('aria-pressed',String(n===c));$(n.toLowerCase()).textContent=n===c?'已选 '+n:'复测 '+n}
+}
+$('a1').onclick=()=>choose('A1');$('a3').onclick=()=>choose('A3');$('reset').onclick=()=>{choose('');$('full').open=false;$('stage').value='global';grid()};
+function grid(){
+ const k=$('stage').value, picks=uart.filter(r=>kept(r,k));
+ $('score').textContent='入选 '+picks.length+' 项 · 达标 '+picks.filter(pass).length+' 项';
+ $('grid').innerHTML=uart.map(r=>'<tr class="'+(kept(r,k)?'active':'')+'"><td>'+r.d+' / '+r.name+'</td><td>'+pair(r,k)+'</td><td class="'+(pass(r)?'':'fail')+'">'+pair(r,'final')+'</td><td>'+(kept(r,k)?'✓':'—')+'</td></tr>').join('')
+}
+$('stage').onchange=grid;
+function tick(){
+ const i=Number($('cycle').value), r=join[i-1];
+ $('tick').textContent='第 '+i+' 拍的最大接收差';
+ $('tracks').innerHTML=['树形','平铺'].map((title,j)=>'<div class="track"><b>'+title+'</b><span class="slots">'+[1,2,3].map(k=>'<i class="'+(r[j]<k?'':k===1?'on':'excess')+'"></i>').join('')+'</span><b class="'+(r[j]>1?'fail':'pass')+'">'+r[j]+' 笔</b></div>').join('');
+ $('reason').textContent=i===1?'两种结构各接收 A、B 一笔，尚未超过上限。':i===2?'树形根节点接走第一组，左侧又接一组。A、B 各收到两笔，C、D 都是零，首次超标。':'树形的根节点、左侧输出寄存器和输入缓冲各留着一组。A、B 之间的差仍是零，但各自已领先 C、D 三笔。';
+ $('prev').disabled=i===1;$('next').disabled=i===6
+}
+$('cycle').oninput=tick;$('prev').onclick=()=>{$('cycle').stepDown();tick()};$('next').onclick=()=>{$('cycle').stepUp();tick()};
+choose('');grid();tick()
+</script>
+</html>
